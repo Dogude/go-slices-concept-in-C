@@ -3,7 +3,7 @@
 len is current writeable index in that memory block.  
 cap is total length of block.  
 
-* Slice of Slice is a header that includes actual pointer to memory block, len and cap.  
+* Slice of Slice is a header which includes actual pointer to memory block, len and cap.  
 On the other hand, Slice of Slice is just a view to main slice's memory.
 
 * When len(slice) == cap(slice) for any slice(until `append` call) in Go:   
