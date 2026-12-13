@@ -1,17 +1,9 @@
 # Go Slices Mechanics (C Implementation)  
-* Slice is a header that includes actual pointer to memory block, len and cap.  
-len is current writeable index in that memory block.  
-cap is total length of block.  
+This study aims to investigate Slice semantics of the Go Programming Language.  
+A slice is a header that knows its length and capacity as well as its data pointer.  
+A Sub-slice also points to the main slice's memory location.  
+if length of slice reaches to its full capacity then new memory will be allocated, old items will be copied to this location.  
 
-* Slice of Slice is a header which includes actual pointer to memory block, len and cap.  
-On the other hand, Slice of Slice is just a view to main slice's memory.
 
-* When len(slice) == cap(slice) for any slice(until `append` call) in Go:   
-Go runtime will create new memory block with zero's filled  
-old items will be copied to new block.  
-
-* In C implementation, malloc + memset + memcpy used.  
-`s = append(s, 12)` // If len(s) < cap(s), no allocation will happen, existing memory will be used  
-append function simply returns a new header(data*,len,cap) to its caller.  
 
 
